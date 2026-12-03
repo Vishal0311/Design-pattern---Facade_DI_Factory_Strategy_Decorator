@@ -1,0 +1,34 @@
+We'll build a small working example.
+
+First, understand the expected flow:
+1. Client calls placeOrder().
+2. Facade checks inventory.
+3. Facade calculates discount.
+4. Facade processes payment.
+5. Facade arranges shipping.
+6. Facade sends confirmation.
+
+3. Your implementation task
+Create these classes:
+
+1. InventoryService
+- checkAvailability()
+- Returns boolean.
+2. DiscountService
+- applyDiscount(double amount)
+- Returns discounted amount.
+3. PaymentService
+- processPayment(double amount)
+4. ShippingService
+- shipOrder()
+5. NotificationService
+- sendConfirmation()
+6. OrderFacade
+- Constructor receives all five services.
+- placeOrder(double amount) coordinates the complete workflow.
+- If inventory is unavailable, stop.
+- If payment fails, don't arrange shipping or send confirmation.
+7. Main
+- Instantiate the services.
+- Pass them to OrderFacade.
+- Call placeOrder(1000).
